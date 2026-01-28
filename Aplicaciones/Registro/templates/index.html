@@ -1,0 +1,45 @@
+{% extends './plantilla.html' %}
+{% block contenido %}
+<br><br>
+<div class="contact">
+    <div class="container">
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>CURSOS</h2>
+                </div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a class="btn btn-success" href="nuevoCurso">Añadir Curso </a>
+            <a class="btn btn-info" href="listadoCursos">Ver Cursos</a>
+        </div>
+
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>MATRICULAS</h2>
+                </div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a class="btn btn-success" href="nuevaMatricula">Nueva Matricula</a>
+            <a class="btn btn-info" href="listadoMatriculas">Lista de Matriculas</a>
+        </div>
+
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>Instructor</h2>
+                </div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <a class="btn btn-success" href="nuevoInstructor">Nuevo Instructor</a>
+            <a class="btn btn-info" href="listadoInstructores">Lista de Instructores</a>
+        </div>
+
+    </div>
+    <br><br>
+    {% endblock %}
+</div>

@@ -1,0 +1,116 @@
+{% extends './plantilla.html' %}
+{% block contenido %}
+<br><br>
+<div class="contact">
+    <div class="container">
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>Agregar Instructor</h2>
+                </div>
+            </div>
+            <form enctype="multipart/form-data" action="agregarInstructor" id="frm_nuevo_instructor" method="post">
+                {% csrf_token %}
+                
+                <label for="">Cedula</label> <br>
+                <input class="form-control" type="text" name="cedula" id="cedula" placeholder="Ingrese la cedula">
+                <br><br>
+
+                <label for="">Apellido</label> <br>
+                <input class="form-control" type="text" name="apellido" id="apellido" placeholder="Ingrese el apellido">
+                <br><br>
+
+                <label for="">Nombre</label> <br>
+                <input class="form-control" type="text" name="nombre" cedula="nombre" placeholder="Ingrese el nombre">
+                <br><br>
+
+                <label for="">Titulación</label> <br>
+                <input class="form-control" type="text" name="titulacion" id="titulacion" placeholder="Ingrese el titulo">
+                <br><br>
+
+                <label for="">Foto</label> <br>
+                <input type="file" id="foto" name="foto">
+                <br><br>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-outline-success"><i class="fa fa-check"></i> Guardar</button>
+                    <a href="/" class="btn btn-outline-danger"><i class="fa fa-exclamation-triangle"></i> Cancelar y
+                        Volver</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <br><br>
+    <script>
+        $("#frm_nuevo_instructor").validate({
+            rules: {
+                cedula: {
+                    required: true,
+                    number: true,
+                    minlength: 10,
+                    maxlength: 10
+                },
+
+                apellido: {
+                    required: true,
+                    minlength: 4
+                },
+
+                nombre: {
+                    required: true,
+                    minlength: 5
+                },
+
+                titulacion: {
+                    required: true,
+                    minlength: 5
+                },
+
+                foto: {
+                    required: true
+                }
+            },
+
+            messages: {
+                cedula: {
+                    required: "Ingrese la cédula",
+                    number: "Solo se aceptan números",
+                    minlength: "debe tener al menos 10 digitos",
+                    maxlength: "No debe tener más de digitos" 
+                },
+
+                apellido: {
+                    required: "Ingrese el apellido",
+                    minlength: "Debe tener al menos letras"
+                },
+
+                nombre: {
+                    required: "Ingrese el nombre",
+                    minlength: "Debe tener al menos 5 digitos"
+                },
+
+                titulacion: {
+                    required: "Ingrese el titulo",
+                    minlength: "debe tener al menos 5 letras"
+                },
+
+                foto: {
+                    required: "Seleccione el estado"
+                }
+            }
+        })
+    </script>
+
+    <script>
+        $("#foto").fileinput({
+            language: "es",
+            allowedFileExtensions: ["png|jpg|jpeg"],
+            showCaption: false,
+            dropZoneEneabled: true,
+            showClose: false
+        });
+    </script>
+
+    {% endblock %}
+</div>

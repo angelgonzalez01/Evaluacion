@@ -1,0 +1,163 @@
+{% extends './plantilla.html' %}
+{% block contenido %}
+<br><br>
+<div class="contact">
+    <div class="container">
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>Agregar Curso</h2>
+                </div>
+            </div>
+            <form action="/actualizarMatricula" id="frm_nueva_matricula" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id" id="id" value="{{matriculas.id}}">
+                <input type="hidden" name="curso_id" id="curso_id">
+
+                <label for="">Nombre del estudiante:</label> <br>
+                <input class="form-control" type="text" name="nombre" id="nombre" value="{{matriculas.nombre}}"
+                    placeholder="Ingrese el nombre">
+                <br><br>
+
+                <label for="">Documento de identidad:</label> <br>
+                <input class="form-control" type="text" name="cedula" id="cedula" value="{{matriculas.cedula}}"
+                    placeholder="Ingrese la cedula">
+                <br><br>
+
+                <label for="">Fecha:</label> <br>
+                <input class="form-control" type="date" name="fecha" id="fecha" value="{{matriculas.fecha|date:'Y-m-d'}}">
+                <br><br>
+
+                <label for="">Curso</label> <br>
+                <input class="form-control" type="text" name="curso" id="curso" value="{{matriculas.curso.nombre}}" readonly>
+                <br><br>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-outline-success"><i class="fa fa-check"></i> Guardar</button>
+                    <a href="/" class="btn btn-outline-danger"><i class="fa fa-exclamation-triangle"></i> Cancelar y
+                        Volver</a>
+                </div>
+            </form>
+        </div>
+
+        <br><br>
+        <table id="tbl_matriculas" border="1" class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr class="bg-dark" style="color: white; font-weight: bold">
+                    <th>Nombre</th>
+                <th>Area</th>
+                <th>Duracion</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in Cursos %}
+            <tr>
+                <td>{{c.nombre}}</td>
+                <td>{{c.area}}</td>
+                <td>{{c.duracion}}</td>
+                <td>{{c.capacidad}}</td>
+                <td>{{c.estado}}</td>
+                <td>
+                    <button type="button" class="seleccionar btn btn-info" data-codigo="{{c.id}}"
+                        data-nombre="{{c.nombre}}"><i class="fa fa-hand-pointer"></i>
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <br><br>
+
+    <script>
+        const botones = document.querySelectorAll('.seleccionar');
+        const cursoInput = document.getElementById('curso');
+        const cursoIdInput = document.getElementById('curso_id');
+
+        botones.forEach(boton => {
+            boton.addEventListener('click', () => {
+                const id = boton.dataset.codigo;
+                const nombre = boton.dataset.nombre;
+
+                cursoInput.value = nombre;
+                cursoIdInput.value = id;
+            });
+        });
+    </script>
+
+
+    <script>
+        $("#frm_nueva_matricula").validate({
+            rules: {
+                nombre: {
+                    required: true,
+                    minlenght: 5
+                },
+
+                cedula: {
+                    required: true,
+                    number: true,
+                    minlenght: 10,
+                },
+
+                fecha: {
+                    required: true,
+                },
+
+                curso: {
+                    required: true,
+                }
+            },
+
+            messages: {
+                nombre: {
+                    required: "El nombre es requerido",
+                    minlenght: "Debe contener al menos 5 letras"
+                },
+
+                cedula: {
+                    required: "Seleccione el area",
+                    number: "Solo se aceptan números",
+                    minlenght: "Debe tener al menos 10 digitos"
+                },
+
+                fecha: {
+                    required: "Seleccione la fecha",
+                },
+
+                curso: {
+                    required: "Seleccione un curso",
+                },
+            }
+        })
+    </script>
+
+    <script>
+        new DataTable("#tbl_matriculas", {
+            layout: {
+                topStart: {
+                    buttons: [
+                        { extend: "copyHtml5", className: "btn btn-secondary btn-sm" },
+                        { extend: "excelHtml5", className: "btn btn-success btn-sm" },
+                        { extend: "csvHtml5", className: "btn btn-info btn-sm" },
+                        { extend: "pdfHtml5", className: "btn btn-danger btn-sm" },
+                    ],
+                },
+            },
+        });
+    </script>
+
+    <script>
+        $("#foto").fileinput({
+            language: "es",
+            allowedFileExtensions: ["png|jpg|jpeg"],
+            showCaption: false,
+            dropZoneEneabled: true,
+            showClose: false
+        });
+    </script>
+
+    {% endblock %}
+</div>

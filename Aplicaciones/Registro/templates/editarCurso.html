@@ -1,0 +1,192 @@
+{% extends './plantilla.html' %}
+{% block contenido %}
+<br><br>
+<div class="contact">
+    <div class="container">
+        <div class="row ">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>Editar Curso</h2>
+                </div>
+            </div>
+            <form action="/actualizarCurso" id="frm_nuevo_curso" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id" id="id" value="{{Cursos.id}}">
+
+                <label for="">Nombre del curso</label> <br>
+                <input class="form-control" type="text" name="nombre" id="nombre" value="{{Cursos.nombre}}"
+                    placeholder="Ingrese el nombre">
+                <br><br>
+
+                <label for="">Area:</label> <br>
+                <select class="form-control" name="area" id="area">
+                    <option value="">Seleccione el area</option>
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Administración">Administración</option>
+                    <option value="Idiomas">Idiomas</option>
+                </select>
+                <br><br>
+
+                <label for="">Duracion del curso:</label> <br>
+                <input class="form-control" type="number" name="duracion" id="duracion" value="{{Cursos.duracion}}"
+                    placeholder="La duracion es en horas">
+                <br><br>
+
+                <label for="">Cupos:</label> <br>
+                <input class="form-control" type="number" name="cupos" id="cupos" value="{{Cursos.capacidad}}"
+                    placeholder="Ingrese los cupos">
+                <br><br>
+
+                <label for="">Estado:</label> <br>
+                <select class="form-control" name="estado" id="estado">
+                    <option value="">Seleccione el estado</option>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+                <br><br>
+
+                <label for="">Instructor</label> <br>
+                <input class="form-control" type="text" name="instructor" id="instructor"
+                    value="{{Cursos.instructor.apellido}} {{Cursos.instructor.nombre}}" readonly>
+                <input type="hidden" name="instructor_id" id="instructor_id">
+                <br><br>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-outline-success"><i class="fa fa-check"></i> Guardar</button>
+                    <a href="/" class="btn btn-outline-danger"><i class="fa fa-exclamation-triangle"></i> Cancelar y
+                        Volver</a>
+                </div>
+            </form>
+
+        </div>
+
+        <br><br>
+        <table id="tbl_instructores" border="1" class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr class="bg-dark" style="color: white; font-weight: bold">
+                    <th>Cedula</th>
+                    <th>Apellido</th>
+                    <th>Nombre</th>
+                    <th>Titulacion</th>
+                    <th>Foto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in instructor %}
+                <tr>
+                    <td>{{i.cedula}}</td>
+                    <td>{{i.apellido}}</td>
+                    <td>{{i.nombre}}</td>
+                    <td>{{i.titulacion}}</td>
+                    <td>
+                        {% if i.fot %}
+                        <img src="{{i.fot.url}}" height="50px" alt="">
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button type="button" class="seleccionar-instructor btn btn-success" data-id="{{i.id}}"
+                            data-nombre="{{i.nombre}} {{i.apellido}}">
+                            Seleccionar
+                        </button>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <br><br>
+</div>
+<br><br>
+
+<script>
+    const botonesInstructor = document.querySelectorAll('.seleccionar-instructor');
+    const instructorInput = document.getElementById('instructor');
+    const instructorIdInput = document.getElementById('instructor_id');
+
+    botonesInstructor.forEach(boton => {
+        boton.addEventListener('click', () => {
+            const id = boton.dataset.id;
+            const nombre = boton.dataset.nombre;
+
+            instructorInput.value = nombre;
+            instructorIdInput.value = id;
+        });
+    });
+</script>
+
+<script>
+    $("#frm_nuevo_curso").validate({
+        rules: {
+            nombre: {
+                required: true,
+                minlength: 5
+            },
+
+            area: {
+                required: true,
+            },
+
+            duracion: {
+                required: true,
+                number: true
+            },
+
+            cupos: {
+                required: true,
+                number: true,
+                min: 1
+            },
+
+            estado: {
+                required: true
+            }
+        },
+
+        messages: {
+            nombre: {
+                required: "El nombre es requerido",
+                minlength: "Debe contener al menos 5 letras"
+            },
+
+            area: {
+                required: "Seleccione el area"
+            },
+
+            duracion: {
+                required: "Ingrese la duracion del curso",
+                number: "Solo se aceptan números"
+            },
+
+            cupos: {
+                required: "Ingrese los cupos disponibles",
+                number: "Ingrese solo números",
+                min: "El valor no puede ser menor a 1"
+            },
+
+            estado: {
+                required: "Seleccione el estado"
+            }
+        }
+    })
+</script>
+
+<script>
+    $("#foto").fileinput({
+        language: "es",
+        allowedFileExtensions: ["png|jpg|jpeg"],
+        showCaption: false,
+        dropZoneEneabled: true,
+        showClose: false
+    });
+</script>
+
+
+<script>
+    $("#area").val('{{Cursos.area}}')
+    $("#estado").val('{{Cursos.estado}}')
+</script>
+
+{% endblock %}
+</div>

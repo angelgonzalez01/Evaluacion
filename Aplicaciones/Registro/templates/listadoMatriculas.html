@@ -1,0 +1,66 @@
+{% extends './plantilla.html' %} {% block contenido %}
+<br />
+
+<div class="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>LISTADO DE MATRICULAS</h2>
+                    <br />
+                    <br />
+
+                    <table id="tbl_matriculas" border="1" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="bg-dark" style="color: white; font-weight: bold">
+                                <th>Estudiante</th>
+                                <th>Cedula</th>
+                                <th>Fecha</th>
+                                <th>Curso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for m in matriculas %}
+                            <tr>
+                                <td>{{m.nombre}}</td>
+                                <td>{{m.cedula}}</td>
+                                <td>{{m.fecha}}</td>
+                                <td>{{m.curso.nombre}}</td>
+                                <td>
+                                    <a href="/editarMatricula/{{m.id}}" class="btn btn-outline-warning">
+                                        <i class="fa fa-pencil"></i>
+                                    </a>
+                                    <a href="/eliminarMatricula/{{m.id}}" class="btn btn-outline-danger"
+                                        onclick="return confirm('Esta seguro de eliminar?');">
+                                        <i class="fa fa-trash-o"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <a href="/" class="btn btn-outline-warning">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new DataTable("#tbl_matriculas", {
+            layout: {
+                topStart: {
+                    buttons: [
+                        { extend: "copyHtml5", className: "btn btn-secondary btn-sm" },
+                        { extend: "excelHtml5", className: "btn btn-success btn-sm" },
+                        { extend: "csvHtml5", className: "btn btn-info btn-sm" },
+                        { extend: "pdfHtml5", className: "btn btn-danger btn-sm" },
+                    ],
+                },
+            },
+        });
+    </script>
+
+    {% endblock %}
+</div>

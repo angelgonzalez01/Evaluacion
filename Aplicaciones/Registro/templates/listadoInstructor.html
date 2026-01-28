@@ -1,0 +1,69 @@
+{% extends './plantilla.html' %} {% block contenido %}
+<br />
+
+<div class="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="titlepage text_align_left">
+                    <h2>LISTADO DE INSTRUCTORES</h2>
+                    <br />
+                    <br />
+
+                    <table id="tbl_instructores" border="1" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="bg-dark" style="color: white; font-weight: bold">
+                                <th>Cedula</th>
+                                <th>Apellido</th>
+                                <th>Nombre</th>
+                                <th>Titulacion</th>
+                                <th>Foto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in instructor %}
+                            <tr>
+                                <td>{{i.cedula}}</td>
+                                <td>{{i.apellido}}</td>
+                                <td>{{i.nombre}}</td>
+                                <td>{{i.titulacion}}</td>
+                                <td>
+                                    {% if i.fot %}
+                                    <img src="{{i.fot.url}}" height="50px" alt="">
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="/eliminarInstructor/{{i.id}}" class="btn btn-outline-danger"
+                                        onclick="return confirm('Esta seguro de eliminar?');">
+                                        <i class="fa fa-trash-o"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <a href="/" class="btn btn-outline-warning">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new DataTable("#tbl_instructores", {
+            layout: {
+                topStart: {
+                    buttons: [
+                        { extend: "copyHtml5", className: "btn btn-secondary btn-sm" },
+                        { extend: "excelHtml5", className: "btn btn-success btn-sm" },
+                        { extend: "csvHtml5", className: "btn btn-info btn-sm" },
+                        { extend: "pdfHtml5", className: "btn btn-danger btn-sm" },
+                    ],
+                },
+            },
+        });
+    </script>
+
+    {% endblock %}
+</div>
